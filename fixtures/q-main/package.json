@@ -1,0 +1,29 @@
+{
+  "name": "plafmora-build-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node marks.mjs postinstall",
+    "prebuild": "node marks.mjs prebuild",
+    "build": "vite build && node probe.mjs",
+    "postbuild": "node marks.mjs postbuild",
+    "slow": "node bad.mjs slow && vite build && node probe.mjs",
+    "fail": "node bad.mjs fail",
+    "empty": "node bad.mjs empty",
+    "link": "node bad.mjs link",
+    "fifo": "node bad.mjs fifo",
+    "hardlink": "node bad.mjs hardlink",
+    "many": "node bad.mjs many",
+    "huge": "node bad.mjs huge",
+    "bg": "node bad.mjs bg",
+    "timeout": "node bad.mjs timeout",
+    "mem": "node bad.mjs mem",
+    "fork": "node bad.mjs fork",
+    "disk": "node bad.mjs disk"
+  },
+  "devDependencies": {
+    "mark-pkg": "file:./mark-pkg",
+    "vite": "^6.3.0"
+  }
+}
